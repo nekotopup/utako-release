@@ -292,6 +292,8 @@ android {
         }
         val releaseConfig = signingConfigs["release"]
         releaseConfig.storeFile = File(keystorePath)
+        // Keystore is PKCS12 (openssl-generated); AGP defaults to JKS, so set it explicitly.
+        releaseConfig.storeType = "PKCS12"
         releaseConfig.storePassword = storePassword
         releaseConfig.keyAlias = keyAliasName
         releaseConfig.keyPassword = keyPasswordVal
